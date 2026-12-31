@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koliko klijenata ti treba | Kalkulator</title>
+<meta name="description" content="Besplatan kalkulator: uporedi dve cene i vidi koliko klijenata, razgovora, poruka i sati rada ti treba za mesečni cilj.">
+<style>
+/* Boje menjaš ovde */
+:root{--glavna:#0F5C4D;--isticanje:#0B7A63;--pozadina:#F3F6F4;--tekst:#14211D;--linija:#C9D5D0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tekst);background:var(--pozadina);line-height:1.45}
+main,header,footer{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding-top:48px;padding-bottom:28px}
+h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.03em}
+header p{max-width:600px;font-size:18px;margin:14px 0 0}
+.card{background:#fff;border:1px solid var(--linija);border-radius:18px;padding:24px}
+.inputs,.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f{min-width:0;display:flex;flex-direction:column}
+.f label{font-weight:700}
+.f small{display:block;font-size:14px;margin:2px 0 8px}
+.in{display:flex;align-items:center;border:2px solid var(--tekst);border-radius:10px;margin-top:auto}
+.in input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:22px;font-weight:700;padding:10px 12px;background:transparent;color:inherit}
+.in span{padding:0 12px;font-weight:700}
+.in:focus-within{border-color:var(--isticanje);box-shadow:0 0 0 3px rgba(11,122,99,.25)}
+.res{margin-top:24px}
+.col{border-radius:14px;padding:22px;background:var(--pozadina)}
+.col.nova{background:var(--glavna);color:#fff}
+.col h2{margin:0;font-size:17px}
+.big{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px;font-weight:700}
+.big b{font-size:60px;line-height:1;letter-spacing:-.04em}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(128,150,142,.45)}
+.lines b{white-space:nowrap}
+.verdict{margin:20px 0 0;font-size:18px;font-weight:600}
+.note,footer{font-size:14px}
+footer{padding-top:12px;padding-bottom:40px}
+@media(max-width:700px){.inputs,.res{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Koliko klijenata ti treba?</h1>
+  <p>Upiši svoje brojke i uporedi sadašnju cenu sa novom: koliko klijenata, razgovora, poruka i sati rada traži isti mesečni cilj.</p>
+</header>
+<main>
+  <section class="card" aria-label="Kalkulator">
+    <div class="inputs">
+      <div class="f"><label for="cilj">Mesečni cilj</label><small>Koliko želiš da naplatiš mesečno.</small>
+        <div class="in"><input id="cilj" type="number" inputmode="decimal" min="1" value="1000"><span>€</span></div></div>
+      <div class="f"><label for="sati">Sati mesečno po klijentu</label><small>Sa porukama, izmenama i izveštajima.</small>
+        <div class="in"><input id="sati" type="number" inputmode="decimal" min="0" value="15"><span>sati</span></div></div>
+      <div class="f"><label for="cena">Sadašnja cena po klijentu</label><small>Mesečno. Ako nemaš klijenta, upiši cenu koju bi danas tražio/la.</small>
+        <div class="in"><input id="cena" type="number" inputmode="decimal" min="1" value="150"><span>€</span></div></div>
+      <div class="f"><label for="nova">Nova cena po klijentu</label><small>Mesečna cena sa kojom želiš da uporediš.</small>
+        <div class="in"><input id="nova" type="number" inputmode="decimal" min="1" value="500"><span>€</span></div></div>
+      <div class="f"><label for="raz">Razgovora za jednog klijenta</label><small>5 znači da svaki peti razgovor postane klijent.</small>
+        <div class="in"><input id="raz" type="number" inputmode="decimal" min="1" value="5"><span>razg.</span></div></div>
+      <div class="f"><label for="por">Poruka za jedan razgovor</label><small>10 znači da jedna od 10 poruka dovede do razgovora.</small>
+        <div class="in"><input id="por" type="number" inputmode="decimal" min="1" value="10"><span>poruka</span></div></div>
+    </div>
+    <div class="res">
+      <div class="col">
+        <h2>Po sadašnjoj ceni</h2>
+        <div class="big"><b id="sK"></b><span id="sKl"></span></div>
+        <div class="lines">
+          <div><span>Razgovora</span><b id="sR"></b></div>
+          <div><span>Poslatih poruka</span><b id="sP"></b></div>
+          <div><span>Sati rada mesečno</span><b id="sS"></b></div>
+          <div><span>Satnica</span><b id="sH"></b></div>
+        </div>
+      </div>
+      <div class="col nova">
+        <h2>Po novoj ceni</h2>
+        <div class="big"><b id="nK"></b><span id="nKl"></span></div>
+        <div class="lines">
+          <div><span>Razgovora</span><b id="nR"></b></div>
+          <div><span>Poslatih poruka</span><b id="nP"></b></div>
+          <div><span>Sati rada mesečno</span><b id="nS"></b></div>
+          <div><span>Satnica</span><b id="nH"></b></div>
+        </div>
+      </div>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </section>
+  <p class="note">Ovo je računica na osnovu tvojih procena, ne garancija rezultata. Računa se da oba scenarija imaju isti odnos poruka, razgovora i klijenata, a viša cena u praksi može da ga promeni. Kalkulator ništa ne čuva i ništa ne šalje.</p>
+</main>
+<footer>Otvoreni kod, MIT licenca.</footer>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const fmt=n=>n.toLocaleString('sr-Latn-RS',{maximumFractionDigits:1});
+  // Oblik imenice uz broj: 1 klijent, 2 klijenta, 5 klijenata, 11 klijenata
+  const oblik=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'klijent':a>=2&&a<=4&&(b<12||b>14)?'klijenta':'klijenata'};
+  const broj=id=>{const n=Number($(id).value);return Number.isFinite(n)&&n>0?n:0};
+  function racunaj(){
+    const cilj=broj('cilj'),raz=broj('raz'),por=broj('por'),sati=broj('sati');
+    const unos=cilj&&raz&&por&&broj('cena')&&broj('nova');
+    const prikazi=(p,cena)=>{
+      const k=unos?Math.ceil(cilj/cena):0;
+      $(p+'K').textContent=unos?fmt(k):'–';
+      $(p+'Kl').textContent=unos?oblik(k):'';
+      $(p+'R').textContent=unos?fmt(Math.ceil(k*raz)):'–';
+      $(p+'P').textContent=unos?fmt(Math.ceil(k*raz*por)):'–';
+      $(p+'S').textContent=unos?fmt(k*sati):'–';
+      $(p+'H').textContent=unos&&sati?fmt(cena/sati)+' €':'–';
+      return k;
+    };
+    const s=prikazi('s',broj('cena')),n=prikazi('n',broj('nova')),r=s-n;
+    $('verdict').textContent=!unos?'Popuni sva polja brojevima većim od nule (sati mogu biti 0).'
+      :r>0?'Po novoj ceni za isti cilj treba ti '+fmt(r)+' '+oblik(r)+' manje.'
+      :r<0?'Po novoj ceni za isti cilj treba ti '+fmt(-r)+' '+oblik(-r)+' više.'
+      :'Po obe cene za ovaj cilj treba ti isti broj klijenata.';
+  }
+  ['cilj','cena','nova','raz','por','sati'].forEach(id=>$(id).addEventListener('input',racunaj));
+  racunaj();
+})();
+</script>
+</body>
+</html>
