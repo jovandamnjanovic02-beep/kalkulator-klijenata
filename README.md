@@ -4,9 +4,11 @@ Besplatan kalkulator na srpskom za frilensere i male agencije. Uporedi dve cene 
 
 *A free, single-file calculator in Serbian that helps freelancers and small agencies compare two prices and see how many clients, calls, messages and hours a monthly income goal requires.*
 
+**[Otvori kalkulator](https://jovandamnjanovic02-beep.github.io/kalkulator-klijenata/)**
+
 ## Kako se koristi
 
-Preuzmi `index.html` i otvori ga u pregledaču. Nema instalacije ni spoljnih biblioteka, a kalkulator ne čuva i ne šalje podatke.
+Otvori link iznad, ili preuzmi `index.html` i otvori ga u pregledaču. Nema instalacije ni spoljnih biblioteka, a kalkulator ne čuva i ne šalje podatke.
 
 ## Kako se računa
 
